@@ -6,6 +6,7 @@ from pages.orangehrm_home_page import HomePage
 
 def test_example(page: Page) -> None:
     login_page = LoginPage(page)
+
     home_page = HomePage(page)
 
     login_page.login("Admin", "admin123")
@@ -15,7 +16,7 @@ def test_example(page: Page) -> None:
     home_page.click_dashboard()
 
 
-# def test_example(page: Page) -> None:
+# def test_example2(page: Page) -> None:
 #     page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login")
 #     # page.get_by_role("textbox", name="Username").click()
 #     page.get_by_role("textbox", name="Username").fill("Admin")

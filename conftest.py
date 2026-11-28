@@ -1,25 +1,6 @@
-import pytest
-from playwright.sync_api import sync_playwright
 from datetime import datetime
 from pathlib import Path
 
-
-@pytest.fixture(scope="session")
-def browser():
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
-        yield browser
-        browser.close()
-
-
-@pytest.fixture
-def page(browser):
-    page = browser.new_page()
-    yield page
-    page.close()
-
-
-@pytest.hookimpl(tryfirst=True)
 def pytest_configure(config):
     if config.option.htmlpath:
         return
@@ -36,17 +17,9 @@ def pytest_configure(config):
     config.option.htmlpath = str(reports / f"{name}-{stamp}.html")
 
 
-"""
-This gives every test a fresh page object using Chromium
-
-Here the fixture browser:
-• Starts the browser (Chromium) once per session
-• yield lets the test use the browser
-• After tests are done, browser is closed
-
-And the fixture page:
-• Uses the browser fixture
-• Creates a new browser page for each test
-• yield page gives the test a fresh tab
-• After test, it closes the tab
-"""
+# (ADVANCE)
+# @pytest.fixture
+# def logged_in_page(page: Page):
+#     login_page = LoginPage(page)
+#     login_page.login(username="Admin", password="admin123")
+#     yield page
