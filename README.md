@@ -14,6 +14,9 @@ pip install playwright pytest-playwright pytest-base-url pytest-html
 # install browser binaries
 playwright install
 
+# install python-dotenv
+pip install python-dotenv
+
 # verify installing
 playwright --version
 pytest --version
@@ -28,6 +31,9 @@ pytest --help
 # Run a specific test file from your terminal
 pytest file_name.py
 
+# Run a specific test file and show print() output
+pytest file_name.py -s
+
 # Run a specific test function or class
 pytest file_name.py::test_function_name
 
@@ -39,6 +45,19 @@ pytest file_name.py --screenshot=on
 
 # Combine flags on a single test function
 pytest file_name.py::test_function_name --headed --screenshot=on
+
+# Trace Viewer
+
+# Record trace for each test
+paytest file_name.py --tracing=on
+
+# Reacord trace for each failure test only
+paytest file_name.py --tracing=retain-on-failure
+
+# Open the trace using
+playwright show-trace test-results/tests-test-login-orangehrm-py-test-example-chromium/trace.zip
+# OR
+https://trace.playwright.dev
 ```
 
 ### Playwright Codegen
@@ -62,5 +81,4 @@ playwright codegen [https://example.com](https://example.com) --device="iPhone 1
 playwright codegen [https://example.com](https://example.com) --save-storage=auth.json
 
 playwright codegen [https://example.com](https://example.com) --load-storage=auth.json --target python-pytest -o tests/test_authenticated.py
-
 ```
