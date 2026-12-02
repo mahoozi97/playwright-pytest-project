@@ -1,4 +1,4 @@
-### playwright
+## Playwright
 
 A high-level API to automate web browsers
 
@@ -7,6 +7,25 @@ A high-level API to automate web browsers
 A pytest wrapper with fixtures for Playwright to automate web browsers
 
 ### Install
+
+**Note:** Create a virtual environment first:
+```bash
+
+# macOS / Linux
+python3 -m venv .venv --prompt "project-name"
+source .venv/bin/activate
+```
+Then choose **Quick Install** via `requirements.txt` or **Manual Install** below.
+
+#### Quick Install
+
+```bash
+pip install -r requirements.txt
+playwright install
+
+```
+
+#### Manual Install
 
 ```bash
 pip install playwright pytest-playwright pytest-base-url pytest-html
