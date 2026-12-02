@@ -17,7 +17,7 @@ def pytest_configure(config):
     config.option.htmlpath = str(reports / f"{name}-{stamp}.html")
 
 
-# (ADVANCE)
+# How to use the Fixture: Fixture.png
 # @pytest.fixture
 # def logged_in_page(page: Page):
 #     login_page = LoginPage(page)
