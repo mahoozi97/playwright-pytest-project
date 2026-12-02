@@ -3,3 +3,5 @@ __pycache__
 .pytest_cache
 Errors.md
 .env
+reports
+test-results
